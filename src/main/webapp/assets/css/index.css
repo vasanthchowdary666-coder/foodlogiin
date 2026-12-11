@@ -1,0 +1,46 @@
+#foodlogiin-home { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 26px 0 70px; }
+.home-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 28px; }
+.home-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+  align-items: center;
+  gap: 30px;
+  min-height: 440px;
+  overflow: hidden;
+  padding: clamp(28px, 6vw, 76px);
+  border: 1px solid rgba(55, 91, 67, .12);
+  border-radius: 34px;
+  background: linear-gradient(120deg, #fffefa 0%, #fffefa 57%, #f3efe3 100%);
+  box-shadow: var(--shadow);
+}
+.home-hero::after { content: ''; position: absolute; width: 380px; height: 380px; right: 7%; top: 8%; border-radius: 50%; background: #e7eadb; opacity: .7; }
+.home-copy, .home-art { position: relative; z-index: 1; }
+.home-copy .eyebrow { margin-bottom: 16px !important; }
+.home-title { max-width: 640px; margin: 0; font: 600 clamp(44px, 6vw, 76px)/1.04 'Playfair Display', Georgia, serif !important; letter-spacing: -2px; }
+.home-title span { color: var(--tomato); }
+.home-lead { max-width: 520px; margin: 20px 0 28px; color: var(--muted); font-size: 17px; line-height: 1.7; }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.home-secondary { min-height: 46px; padding: 12px 17px; color: var(--green); font-weight: 700; text-decoration: none; }
+.home-secondary:hover { text-decoration: underline; }
+.home-art { display: grid; place-items: center; min-height: 280px; }
+.plate { display: grid; place-items: center; width: clamp(210px, 26vw, 310px); aspect-ratio: 1; border: 16px solid rgba(255,255,255,.9); border-radius: 50%; background: radial-gradient(circle, #f9e8cd 0 42%, #fff 43% 59%, #e7e3d6 60% 64%, transparent 65%); box-shadow: 0 25px 55px rgba(56, 66, 48, .14); font-size: clamp(90px, 13vw, 150px); transform: rotate(-9deg); }
+.home-note { position: absolute; right: 0; bottom: 3%; padding: 12px 17px; border: 1px solid var(--line); border-radius: 16px; color: var(--green-dark); background: var(--surface); box-shadow: var(--shadow); font-size: 13px; font-weight: 700; }
+.home-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.home-highlight { padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,254,250,.8); }
+.home-highlight strong { display: block; margin-bottom: 5px; color: var(--green-dark); font-family: 'Playfair Display', Georgia, serif; font-size: 18px; }
+.home-highlight span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .home-hero { grid-template-columns: 1fr; gap: 4px; min-height: 0; padding: 36px 28px 24px; }
+  .home-art { min-height: 220px; }
+  .home-hero::after { right: 12%; top: auto; bottom: 5%; width: 250px; height: 250px; }
+  .plate { width: 205px; font-size: 100px; }
+  .home-note { right: 4%; bottom: 8%; }
+}
+@media (max-width: 560px) {
+  .home-nav { padding-bottom: 18px; }
+  .home-hero { border-radius: 24px; padding: 30px 22px 20px; }
+  .home-title { font-size: clamp(42px, 13vw, 60px) !important; letter-spacing: -1.4px; }
+  .home-lead { font-size: 15px; }
+  .home-highlights { grid-template-columns: 1fr; }
+}

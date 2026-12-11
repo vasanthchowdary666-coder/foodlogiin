@@ -1,0 +1,158 @@
+/* Shared navigation and account menu */
+.site-nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	min-height: 76px;
+	padding: 12px max(5vw, calc(( 100vw - 1280px)/2));
+	border-bottom: 1px solid rgba(50, 71, 56, .1);
+	background: rgba(255, 254, 250, .92);
+	backdrop-filter: blur(16px);
+	flex-wrap: wrap;
+}
+
+.nav-brand {
+	color: var(--green-dark);
+	font: 700 26px/1 'Playfair Display', Georgia, serif;
+	letter-spacing: -.5px;
+	text-decoration: none;
+}
+
+.nav-links {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.nav-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 42px;
+	padding: 10px 16px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	color: var(--green-dark);
+	background: transparent;
+	font: 600 14px/1.2 'DM Sans', sans-serif;
+	text-decoration: none;
+	transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.nav-button:hover, .nav-button:focus-visible {
+	background: #e9f0e7;
+	border-color: #d5e3d4;
+}
+
+.auth-link {
+	border-color: var(--line);
+}
+
+.signup-link {
+	color: #fff;
+	background: var(--tomato);
+}
+
+.login-icon-link {
+	width: 42px;
+	padding: 9px;
+	border-color: var(--line);
+}
+
+.login-icon {
+	width: 20px;
+	height: 20px;
+}
+
+.cart-count {
+	margin-left: 4px;
+}
+
+.profile-menu {
+	position: relative;
+}
+
+.profile-button {
+	gap: 7px;
+	border-color: var(--line);
+	cursor: pointer;
+}
+
+.profile-popover {
+	display: none;
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 50;
+	min-width: 220px;
+	padding: 16px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--surface);
+	box-shadow: var(--shadow);
+	color: var(--ink);
+}
+
+.profile-menu:hover .profile-popover, .profile-menu:focus-within .profile-popover
+	{
+	display: grid;
+	gap: 8px;
+}
+
+.profile-popover span {
+	color: var(--muted);
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+
+.login-success {
+	color: var(--green);
+}
+
+.logout-button {
+	border: 0;
+	border-radius: 9px;
+	padding: 9px 12px;
+	color: #fff;
+	background: var(--green);
+	cursor: pointer;
+}
+.profile-icon svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+@media ( max-width :760px) {
+	.site-nav {
+		padding: 12px 20px;
+	}
+	.nav-brand {
+		font-size: 22px;
+	}
+	.nav-links {
+		gap: 2px;
+	}
+	.nav-button {
+		min-height: 38px;
+		padding: 8px 10px;
+		font-size: 13px;
+	}
+}
+
+@media ( max-width :560px) {
+	.site-nav {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 8px;
+	}
+	.nav-links {
+		width: 100%;
+		justify-content: flex-start;
+	}
+}

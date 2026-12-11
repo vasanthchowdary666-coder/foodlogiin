@@ -1,0 +1,10 @@
+.checkout-page { width:min(860px,calc(100% - 40px)); margin:0 auto; padding:44px 0 68px; }
+.checkout-page h1 { margin:0 0 24px; }
+.checkout-page .panel { padding:clamp(20px,4vw,34px); }
+.checkout-item { display:flex; justify-content:space-between; gap:18px; padding:16px 0; border-bottom:1px solid var(--line); }
+.checkout-item p { margin:6px 0 0; color:var(--muted); }
+.checkout-total { display:flex; justify-content:space-between; margin:22px 0; font-size:20px; }
+.confirm-order label { display:block; margin-bottom:8px; font-weight:700; }
+.confirm-order select { width:100%; padding:12px; border:1px solid var(--line); border-radius:10px; background:#fff; font:inherit; }
+.payment-note { color:var(--muted); font-size:13px; }
+.checkout-button { width:100%; margin:12px 0 18px; padding:13px; border:0; border-radius:11px; color:#fff; background:var(--tomato); font-weight:700; cursor:pointer; }

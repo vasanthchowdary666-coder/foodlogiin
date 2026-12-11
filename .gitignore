@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Compiled Java classes and build output
+build/
+*.class
+*.war
+*.ear
+
+# Local database credentials
+db.properties
+src/main/java/db.properties
+
+# Logs and temporary files
+*.log
+*.tmp
+.metadata/

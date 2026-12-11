@@ -1,0 +1,4 @@
+/* Backward-compatible entry point for shared styles. Load a page-specific CSS file separately. */
+@import url("common.css");
+@import url("navbar.css");
+@import url("footer.css");
