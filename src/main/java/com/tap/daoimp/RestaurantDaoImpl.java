@@ -34,8 +34,9 @@ public class RestaurantDaoImpl implements RestaurantDao {
     @Override
     public void addRestaurant(Restaurant restaurant) {
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(INSERT_QUERY)) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement pstmt = con.prepareStatement(INSERT_QUERY)) {
 
             pstmt.setString(1, restaurant.getName());
             pstmt.setString(2, restaurant.getCuisineType());
@@ -47,6 +48,7 @@ public class RestaurantDaoImpl implements RestaurantDao {
             pstmt.setString(8, restaurant.getImagePath());
 
             pstmt.executeUpdate();
+            }
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -60,12 +62,13 @@ public class RestaurantDaoImpl implements RestaurantDao {
 
         Restaurant restaurant = null;
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(SELECT_QUERY)) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return null;
+            try (PreparedStatement pstmt = con.prepareStatement(SELECT_QUERY)) {
 
             pstmt.setInt(1, restaurantId);
 
-            ResultSet rs = pstmt.executeQuery();
+            try (ResultSet rs = pstmt.executeQuery()) {
 
             if (rs.next()) {
 
@@ -81,6 +84,8 @@ public class RestaurantDaoImpl implements RestaurantDao {
                 restaurant.setActive(rs.getBoolean("isActive"));
                 restaurant.setImagePath(rs.getString("imagePath"));
             }
+            }
+            }
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -94,8 +99,9 @@ public class RestaurantDaoImpl implements RestaurantDao {
     @Override
     public void updateRestaurant(Restaurant restaurant) {
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(UPDATE_QUERY)) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement pstmt = con.prepareStatement(UPDATE_QUERY)) {
 
             pstmt.setString(1, restaurant.getName());
             pstmt.setString(2, restaurant.getCuisineType());
@@ -108,6 +114,7 @@ public class RestaurantDaoImpl implements RestaurantDao {
             pstmt.setInt(9, restaurant.getRestaurantId());
 
             pstmt.executeUpdate();
+            }
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -119,12 +126,14 @@ public class RestaurantDaoImpl implements RestaurantDao {
     @Override
     public void deleteRestaurant(int restaurantId) {
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(DELETE_QUERY)) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement pstmt = con.prepareStatement(DELETE_QUERY)) {
 
             pstmt.setInt(1, restaurantId);
 
             pstmt.executeUpdate();
+            }
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -138,9 +147,10 @@ public class RestaurantDaoImpl implements RestaurantDao {
 
         List<Restaurant> restaurants = new ArrayList<>();
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(SELECT_ALL_QUERY);
-             ResultSet rs = pstmt.executeQuery()) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return restaurants;
+            try (PreparedStatement pstmt = con.prepareStatement(SELECT_ALL_QUERY);
+                 ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
 
@@ -157,6 +167,7 @@ public class RestaurantDaoImpl implements RestaurantDao {
                 restaurant.setImagePath(rs.getString("imagePath"));
 
                 restaurants.add(restaurant);
+            }
             }
 
         } catch (SQLException e) {

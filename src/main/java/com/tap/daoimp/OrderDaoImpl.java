@@ -29,12 +29,14 @@ public class OrderDaoImpl implements OrderDao {
 
     @Override
     public int addOrder(Order order) {
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(INSERT_QUERY, Statement.RETURN_GENERATED_KEYS)) {
-            bindOrder(ps, order);
-            ps.executeUpdate();
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) return keys.getInt(1);
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return 0;
+            try (PreparedStatement ps = con.prepareStatement(INSERT_QUERY, Statement.RETURN_GENERATED_KEYS)) {
+                bindOrder(ps, order);
+                ps.executeUpdate();
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    if (keys.next()) return keys.getInt(1);
+                }
             }
         } catch (SQLException e) { e.printStackTrace(); }
         return 0;
@@ -98,26 +100,35 @@ public class OrderDaoImpl implements OrderDao {
 
     @Override
     public Order getOrder(int orderId) {
-        try (Connection con = Dbconnection.getConnection(); PreparedStatement ps = con.prepareStatement(SELECT_QUERY)) {
-            ps.setInt(1, orderId);
-            try (ResultSet rs = ps.executeQuery()) { return rs.next() ? mapOrder(rs) : null; }
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return null;
+            try (PreparedStatement ps = con.prepareStatement(SELECT_QUERY)) {
+                ps.setInt(1, orderId);
+                try (ResultSet rs = ps.executeQuery()) { return rs.next() ? mapOrder(rs) : null; }
+            }
         } catch (SQLException e) { e.printStackTrace(); return null; }
     }
 
     @Override
     public void updateOrder(Order order) {
-        try (Connection con = Dbconnection.getConnection(); PreparedStatement ps = con.prepareStatement(UPDATE_QUERY)) {
-            bindOrder(ps, order);
-            ps.setInt(7, order.getOrderId());
-            ps.executeUpdate();
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement ps = con.prepareStatement(UPDATE_QUERY)) {
+                bindOrder(ps, order);
+                ps.setInt(7, order.getOrderId());
+                ps.executeUpdate();
+            }
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
     @Override
     public void deleteOrder(int orderId) {
-        try (Connection con = Dbconnection.getConnection(); PreparedStatement ps = con.prepareStatement(DELETE_QUERY)) {
-            ps.setInt(1, orderId);
-            ps.executeUpdate();
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement ps = con.prepareStatement(DELETE_QUERY)) {
+                ps.setInt(1, orderId);
+                ps.executeUpdate();
+            }
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
@@ -129,9 +140,12 @@ public class OrderDaoImpl implements OrderDao {
 
     private List<Order> selectOrders(String sql, Integer userId) {
         List<Order> orders = new ArrayList<>();
-        try (Connection con = Dbconnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
-            if (userId != null) ps.setInt(1, userId);
-            try (ResultSet rs = ps.executeQuery()) { while (rs.next()) orders.add(mapOrder(rs)); }
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return orders;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                if (userId != null) ps.setInt(1, userId);
+                try (ResultSet rs = ps.executeQuery()) { while (rs.next()) orders.add(mapOrder(rs)); }
+            }
         } catch (SQLException e) { e.printStackTrace(); }
         return orders;
     }

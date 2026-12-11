@@ -36,8 +36,9 @@ public class MenuDaoImpl implements MenuDao {
     @Override
     public void addMenu(Menu menu) {
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(INSERT_QUERY)) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement pstmt = con.prepareStatement(INSERT_QUERY)) {
 
             pstmt.setInt(1, menu.getRestaurantId());
             pstmt.setString(2, menu.getItemName());
@@ -47,6 +48,7 @@ public class MenuDaoImpl implements MenuDao {
             pstmt.setString(6, menu.getImagePath());
 
             pstmt.executeUpdate();
+            }
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -60,12 +62,13 @@ public class MenuDaoImpl implements MenuDao {
 
         Menu menu = null;
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(SELECT_QUERY)) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return null;
+            try (PreparedStatement pstmt = con.prepareStatement(SELECT_QUERY)) {
 
             pstmt.setInt(1, menuId);
 
-            ResultSet rs = pstmt.executeQuery();
+            try (ResultSet rs = pstmt.executeQuery()) {
 
             if (rs.next()) {
 
@@ -78,6 +81,8 @@ public class MenuDaoImpl implements MenuDao {
                 menu.setPrice(rs.getDouble("price"));
                 menu.setAvailable(rs.getBoolean("isAvailable"));
                 menu.setImagePath(rs.getString("imagePath"));
+            }
+            }
             }
 
         } catch (SQLException e) {
@@ -92,8 +97,9 @@ public class MenuDaoImpl implements MenuDao {
     @Override
     public void updateMenu(Menu menu) {
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(UPDATE_QUERY)) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement pstmt = con.prepareStatement(UPDATE_QUERY)) {
 
             pstmt.setInt(1, menu.getRestaurantId());
             pstmt.setString(2, menu.getItemName());
@@ -104,6 +110,7 @@ public class MenuDaoImpl implements MenuDao {
             pstmt.setInt(7, menu.getMenuId());
 
             pstmt.executeUpdate();
+            }
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -115,12 +122,14 @@ public class MenuDaoImpl implements MenuDao {
     @Override
     public void deleteMenu(int menuId) {
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(DELETE_QUERY)) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement pstmt = con.prepareStatement(DELETE_QUERY)) {
 
             pstmt.setInt(1, menuId);
 
             pstmt.executeUpdate();
+            }
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -134,9 +143,10 @@ public class MenuDaoImpl implements MenuDao {
 
         List<Menu> menus = new ArrayList<>();
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(SELECT_ALL_QUERY);
-             ResultSet rs = pstmt.executeQuery()) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return menus;
+            try (PreparedStatement pstmt = con.prepareStatement(SELECT_ALL_QUERY);
+                 ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
 
@@ -151,6 +161,7 @@ public class MenuDaoImpl implements MenuDao {
                 menu.setImagePath(rs.getString("imagePath"));
 
                 menus.add(menu);
+            }
             }
 
         } catch (SQLException e) {
@@ -167,12 +178,13 @@ public class MenuDaoImpl implements MenuDao {
 
         List<Menu> menus = new ArrayList<>();
 
-        try (Connection con = Dbconnection.getConnection();
-             PreparedStatement pstmt = con.prepareStatement(SELECT_BY_RESTAURANT_QUERY)) {
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return menus;
+            try (PreparedStatement pstmt = con.prepareStatement(SELECT_BY_RESTAURANT_QUERY)) {
 
             pstmt.setInt(1, restaurantId);
 
-            ResultSet rs = pstmt.executeQuery();
+            try (ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
 
@@ -187,6 +199,8 @@ public class MenuDaoImpl implements MenuDao {
                 menu.setImagePath(rs.getString("imagePath"));
 
                 menus.add(menu);
+            }
+            }
             }
 
         } catch (SQLException e) {

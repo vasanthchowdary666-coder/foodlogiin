@@ -21,34 +21,46 @@ public class OrderItemDaoImpl implements OrderItemDao {
 
     @Override
     public void addOrderItem(OrderItem item) {
-        try (Connection con = Dbconnection.getConnection(); PreparedStatement ps = con.prepareStatement(INSERT)) {
-            ps.setInt(1, item.getOrderId()); ps.setInt(2, item.getMenuId());
-            ps.setInt(3, item.getQuantity()); ps.setDouble(4, item.getTotalAmount());
-            ps.executeUpdate();
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement ps = con.prepareStatement(INSERT)) {
+                ps.setInt(1, item.getOrderId()); ps.setInt(2, item.getMenuId());
+                ps.setInt(3, item.getQuantity()); ps.setDouble(4, item.getTotalAmount());
+                ps.executeUpdate();
+            }
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
     @Override
     public OrderItem getOrderItem(int id) {
-        try (Connection con = Dbconnection.getConnection(); PreparedStatement ps = con.prepareStatement(SELECT)) {
-            ps.setInt(1, id);
-            try (ResultSet rs = ps.executeQuery()) { return rs.next() ? map(rs) : null; }
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return null;
+            try (PreparedStatement ps = con.prepareStatement(SELECT)) {
+                ps.setInt(1, id);
+                try (ResultSet rs = ps.executeQuery()) { return rs.next() ? map(rs) : null; }
+            }
         } catch (SQLException e) { e.printStackTrace(); return null; }
     }
 
     @Override
     public void updateOrderItem(OrderItem item) {
-        try (Connection con = Dbconnection.getConnection(); PreparedStatement ps = con.prepareStatement(UPDATE)) {
-            ps.setInt(1, item.getOrderId()); ps.setInt(2, item.getMenuId());
-            ps.setInt(3, item.getQuantity()); ps.setDouble(4, item.getTotalAmount());
-            ps.setInt(5, item.getOrderItemId()); ps.executeUpdate();
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement ps = con.prepareStatement(UPDATE)) {
+                ps.setInt(1, item.getOrderId()); ps.setInt(2, item.getMenuId());
+                ps.setInt(3, item.getQuantity()); ps.setDouble(4, item.getTotalAmount());
+                ps.setInt(5, item.getOrderItemId()); ps.executeUpdate();
+            }
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
     @Override
     public void deleteOrderItem(int id) {
-        try (Connection con = Dbconnection.getConnection(); PreparedStatement ps = con.prepareStatement(DELETE)) {
-            ps.setInt(1, id); ps.executeUpdate();
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement ps = con.prepareStatement(DELETE)) {
+                ps.setInt(1, id); ps.executeUpdate();
+            }
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
@@ -60,13 +72,16 @@ public class OrderItemDaoImpl implements OrderItemDao {
 
     private List<OrderItem> select(String sql, Integer id, boolean includeName) {
         List<OrderItem> items = new ArrayList<>();
-        try (Connection con = Dbconnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
-            if (id != null) ps.setInt(1, id);
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    OrderItem item = map(rs);
-                    if (includeName) item.setItemName(rs.getString("itemName"));
-                    items.add(item);
+        try (Connection con = Dbconnection.getConnection()) {
+            if (con == null) return items;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                if (id != null) ps.setInt(1, id);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        OrderItem item = map(rs);
+                        if (includeName) item.setItemName(rs.getString("itemName"));
+                        items.add(item);
+                    }
                 }
             }
         } catch (SQLException e) { e.printStackTrace(); }
